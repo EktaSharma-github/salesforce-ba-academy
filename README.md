@@ -2,7 +2,7 @@
 
 An interactive, self-paced web app for learning the Salesforce Business Analyst role and preparing for the **Salesforce Certified Business Analyst** exam.
 
-**Live site:** https://ektasharma-github.github.io/salesforce-ba-academy/
+**Live site:** https://salesforce-ba-academy.vercel.app/ (mirror: https://ektasharma-github.github.io/salesforce-ba-academy/)
 
 ## Features
 
@@ -36,7 +36,7 @@ npm install
 npm run dev
 ```
 
-Then open the URL Vite prints (usually http://localhost:5173/salesforce-ba-academy/).
+Then open the URL Vite prints (usually http://localhost:5173/).
 
 | Command           | What it does                              |
 | ----------------- | ----------------------------------------- |
@@ -61,9 +61,12 @@ To add or edit learning content, update the files in `src/data/`. No component c
 
 ## Deployment
 
-Every push to `main` builds the site and deploys it to GitHub Pages through [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). You can also trigger a deploy by hand from the repository's **Actions** tab.
+Every push to `main` deploys the site to two places automatically:
 
-The site is served from a sub-path, so `vite.config.ts` sets `base: '/salesforce-ba-academy/'`. If you rename the repository, update `base` to match.
+- **Vercel**: the Vercel project is connected to this GitHub repository. Pushes to `main` go to production, and every other branch or pull request gets its own preview URL.
+- **GitHub Pages**: [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds and publishes the site. You can also trigger it by hand from the repository's **Actions** tab.
+
+GitHub Pages serves the site from the `/salesforce-ba-academy/` sub-path, while Vercel serves it from `/`. `vite.config.ts` picks the right base path from the `GITHUB_PAGES` environment variable, which only the Pages workflow sets. If you rename the repository, update the path in `vite.config.ts` to match.
 
 ## Disclaimer
 
