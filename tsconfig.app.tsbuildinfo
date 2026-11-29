@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/components/curriculumview.tsx","./src/components/dashboardview.tsx","./src/components/datamodelview.tsx","./src/components/examprepview.tsx","./src/components/storylabview.tsx","./src/data/curriculum.ts","./src/data/labs.ts"],"version":"5.6.3"}
